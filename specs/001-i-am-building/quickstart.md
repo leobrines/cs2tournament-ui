@@ -14,7 +14,7 @@
 
 ### 1. Clone and Setup
 ```bash
-git clone <repository-url>
+# Navigate to the project directory (already cloned)
 cd cs2tournament-ui
 cp .env.example .env.local
 # Edit .env.local with your configuration

@@ -250,8 +250,6 @@ package.json            # Dependencies and scripts
 - Mark [P] for parallel execution (independent files)
 - Group related tasks for efficient development
 
-**Estimated Output**: 30-35 numbered, ordered tasks in tasks.md
-
 **IMPORTANT**: This phase is executed by the /tasks command, NOT by /plan
 
 ## Phase 3+: Future Implementation

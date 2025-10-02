@@ -90,7 +90,7 @@ As a Counter-Strike 2 player, I want to register for 1v1 tournaments using my St
 - **FR-006**: System MUST add users to a waitlist with unlimited capacity when tournaments reach maximum players
 - **FR-007**: System MUST display a landing page with Steam login option for new users
 - **FR-008**: System MUST use mocked data for all tournament and user information (10 sample tournaments with varying player counts)
-- **FR-009**: System MUST show tournament status (upcoming, registration open, full, in progress, completed)
+- **FR-009**: System MUST display tournament status badge (upcoming, registration open, full, in progress, completed) on tournament cards and detail page headers
 - **FR-010**: System MUST display user's registered tournaments in their profile/dashboard sorted by tournament start date
 - **FR-011**: System MUST handle Steam authentication errors gracefully with user-friendly messages
 
