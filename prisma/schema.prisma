@@ -1,0 +1,89 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  steamId       String    @unique
+  displayName   String
+  avatarUrl     String?
+  email         String?
+  registrationDate DateTime @default(now())
+  lastLogin     DateTime?
+  isActive      Boolean   @default(true)
+  
+  registrations Registration[]
+  
+  @@map("users")
+  @@index([steamId])
+  @@index([lastLogin])
+}
+
+model Tournament {
+  id                String    @id @default(cuid())
+  name              String
+  description       String?
+  map               String
+  maxPlayers        Int       @default(2)
+  currentPlayers    Int       @default(0)
+  waitlistCount     Int       @default(0)
+  status            TournamentStatus @default(UPCOMING)
+  registrationDeadline DateTime
+  checkinDate       DateTime
+  startDate         DateTime
+  createdDate       DateTime  @default(now())
+  updatedDate       DateTime  @updatedAt
+  
+  registrations     Registration[]
+  
+  @@map("tournaments")
+  @@index([status])
+  @@index([startDate])
+  @@index([registrationDeadline])
+}
+
+model Registration {
+  id            String    @id @default(cuid())
+  userId        String
+  tournamentId  String
+  status        RegistrationStatus @default(PENDING)
+  registrationDate DateTime @default(now())
+  checkinDate   DateTime?
+  
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tournament    Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, tournamentId])
+  @@map("registrations")
+  @@index([userId])
+  @@index([tournamentId])
+  @@index([status])
+  @@index([userId, status])
+  @@index([tournamentId, status])
+}
+
+enum TournamentStatus {
+  UPCOMING
+  REGISTRATION_OPEN
+  FULL
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum RegistrationStatus {
+  PENDING
+  CONFIRMED
+  WAITLISTED
+  CHECKED_IN
+  CANCELLED
+  NO_SHOW
+}
