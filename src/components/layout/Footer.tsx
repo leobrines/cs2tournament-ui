@@ -35,7 +35,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/auth/signin" className="text-gray-400 hover:text-white transition-colors">
+                <Link href="/signin" className="text-gray-400 hover:text-white transition-colors">
                   Sign In
                 </Link>
               </li>

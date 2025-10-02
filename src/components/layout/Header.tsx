@@ -71,12 +71,12 @@ export function Header() {
               </div>
             ) : (
               <div className="flex items-center space-x-2">
-                <Link href="/auth/signin">
+                <Link href="/signin">
                   <Button variant="outline" size="sm">
                     Sign In
                   </Button>
                 </Link>
-                <Link href="/auth/signin">
+                <Link href="/signin">
                   <Button size="sm">
                     Get Started
                   </Button>

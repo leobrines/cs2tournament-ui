@@ -63,7 +63,7 @@ export default function AuthErrorPage() {
 
             <div className="flex flex-col space-y-3">
               <Link
-                href="/auth/signin"
+                href="/signin"
                 className="w-full flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors duration-200"
               >
                 Try Again

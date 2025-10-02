@@ -326,7 +326,7 @@ export default function TournamentDetailPage() {
                       Sign in to register for tournaments
                     </p>
                     <Button
-                      onClick={() => router.push('/auth/signin')}
+                      onClick={() => router.push('/signin')}
                       className="w-full"
                     >
                       Sign In

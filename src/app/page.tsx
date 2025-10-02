@@ -37,7 +37,7 @@ export default function Home() {
               </>
             ) : (
               <>
-                <Link href="/auth/signin">
+                <Link href="/signin">
                   <Button size="lg">
                     Login with Steam
                   </Button>
@@ -133,7 +133,7 @@ export default function Home() {
                 </Button>
               </Link>
             ) : (
-              <Link href="/auth/signin">
+              <Link href="/signin">
                 <Button size="lg">
                   Get Started Now
                 </Button>
