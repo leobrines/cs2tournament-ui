@@ -279,7 +279,7 @@ For development and testing, the following mock data will be created:
 - Various CS2 maps (Dust2, Mirage, Inferno, etc.)
 - Different statuses (upcoming, registration open, full, in progress)
 - Realistic date ranges for registration and start dates
-- Mix of 1v1 and 2v2 tournaments (though only 1v1 will be used)
+- All tournaments configured as 1v1 (maxPlayers: 2)
 
 ### Mock Registrations (15 registrations)
 - Users registered for various tournaments

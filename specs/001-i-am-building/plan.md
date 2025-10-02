@@ -42,7 +42,7 @@ Build a responsive CS2 tournament platform with Next.js frontend and backend, Po
 **Project Type**: web (frontend + backend)  
 **Performance Goals**: <2s page load on 3G, 90+ Lighthouse score, <200KB initial bundle  
 **Constraints**: Mobile-first responsive design, WCAG 2.1 AA compliance, Docker deployment  
-**Scale/Scope**: 1k+ concurrent users, 100+ tournaments, 10k+ registrations
+**Scale/Scope**: 100 concurrent users (MVP), 100+ tournaments, 10k+ registrations, scalable to 1k+ users
 
 ## Constitution Check
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
@@ -171,9 +171,8 @@ package.json            # Dependencies and scripts
    - Each story → integration test scenario
    - Quickstart test = story validation steps
 
-5. **Update agent file incrementally** (O(1) operation):
-   - Run `.specify/scripts/bash/update-agent-context.sh cursor`
-     **IMPORTANT**: Execute it exactly as specified above. Do not add or remove any arguments.
+5. **Update agent context file incrementally** (O(1) operation):
+   - Run `.specify/scripts/bash/update-agent-context.sh` with appropriate agent identifier
    - If exists: Add only NEW tech from current plan
    - Preserve manual additions between markers
    - Update recent changes (keep last 3)
